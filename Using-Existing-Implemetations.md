@@ -1,4 +1,4 @@
-To ease the development process of most mods I decided to create a few `ApiIntegration` implementations bundled with the lib itself.
+To ease the development process for most mods I decided to create a few `ApiIntegration` implementations bundled with the lib itself.
 
 > Right now there is only one implementation, for [twitch.tv](twitch.tv)
 
