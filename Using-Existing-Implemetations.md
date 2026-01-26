@@ -86,7 +86,7 @@ twitch.subscribe(
 	}
 );
 ```
-Here, `event` is an instance of `TwitchEvent` that derives from `ApiEvent` class. But, when `TwitchImtegrationImpl` publishes an event, it does such with a corresponding class that derives from `TwitchEvent`, so, knowing what event you are subscribing to, you can safely cast `event` to the corresponding class, i.e. `TwitchChatMessageEvent`.
+Here, `event` is an instance of `TwitchEvent` that derives from `ApiEvent` class. But, when `TwitchIntegrationImpl` publishes an event, it does such with a corresponding class that derives from `TwitchEvent`, so, knowing what event you are subscribing to, you can safely cast `event` to the corresponding class, i.e. `TwitchChatMessageEvent`.
 
 Another example:
 ```java
