@@ -1,1 +1,0 @@
-This page will be blank until modrinth approves the project. I would like to use their maven as a way to host the artifacts.
