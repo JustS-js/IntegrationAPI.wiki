@@ -78,10 +78,10 @@ twitch.subscribe(
 	TwitchEventTypes.getInstance().CHANNEL_CHAT_MESSAGE,
 	(event) -> {
 		String nickname = ((TwitchChatMessageEvent) event).getChatterUserLogin();
-		String command = ((TwitchChatMessageEvent) event).getMessageText();
-		if (!command.startsWith("!")) {
+		String message = ((TwitchChatMessageEvent) event).getMessageText();
+		if (!message.startsWith("!")) {
 			// log twitch chat message that is not a command
-			LOGGER.info("[{}]: {}", nickname, command);
+			LOGGER.info("[{}]: {}", nickname, message);
 		}
 	}
 );
