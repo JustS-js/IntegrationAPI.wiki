@@ -138,3 +138,126 @@ ClientPlayConnectionEvents.DISCONNECT.register(
 	}
 );
 ```
+
+***
+## Custom Events
+There is a huge chance that the existing built-in events might not be enough for your case. If that is true, you can create your own event class.
+
+You will need to create a class that extends abstract "main" event. For Twitch implementation this is `TwitchEvent.class`:
+```java
+public class MyExampleTwitchEvent extends TwitchEvent {
+	public MyExampleTwitchEvent(String eventId, String apiName, JsonObject rawData) {
+		super(eventId, apiName, rawData);
+	}
+}
+```
+Now, what event would you like to do? You have to get it from [Subscription Types](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/) page on dev.twitch.tv.
+For example, let's use `channel.raid` [event](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelraid).
+In the documentation you can see Channel Raid Notification Example:
+```json
+{
+    "subscription": {
+        "id": "f1c2a387-161a-49f9-a165-0f21d7a4e1c4",
+        "type": "channel.raid",
+        "version": "1",
+        "status": "enabled",
+        "cost": 0,
+        "condition": {
+            "to_broadcaster_user_id": "1337"
+        },
+         "transport": {
+            "method": "webhook",
+            "callback": "https://example.com/webhooks/callback"
+        },
+        "created_at": "2019-11-16T10:11:12.634234626Z"
+    },
+    "event": {
+        "from_broadcaster_user_id": "1234",
+        "from_broadcaster_user_login": "cool_user",
+        "from_broadcaster_user_name": "Cool_User",
+        "to_broadcaster_user_id": "1337",
+        "to_broadcaster_user_login": "cooler_user",
+        "to_broadcaster_user_name": "Cooler_User",
+        "viewers": 9001
+    }
+}
+```
+We are interested in `"event"` object. This is the object that IntegrationAPI will parse into our class.
+Let's start with one field, `"viewers"`.
+
+Parsing is quite intuitive!
+Just create a `private final` field with a name you want to use (it's preferable that the name for a field does represent what it contains), then populate this field in construction method. Don't forget to make a getter for your field!
+```java
+public class MyExampleTwitchEvent extends TwitchEvent {
+
+	private final int viewers;
+
+	public MyExampleTwitchEvent(String eventId, String apiName, JsonObject rawData) {
+		super(eventId, apiName, rawData);
+
+		this.viewers = rawData.get("viewers").getAsInt();
+	}
+
+	public int getViewers() {
+		return viewers;
+	}
+}
+```
+
+You might not need every field for your case, but just for the example we will parse everything that is offered to us.
+```java
+public class MyExampleTwitchEvent extends TwitchEvent {
+
+	private final String fromBroadcasterUserId;
+	private final String fromBroadcasterUserLogin;
+	private final String fromBroadcasterUserName;
+	private final String toBroadcasterUserId;
+	private final String toBroadcasterUserLogin;
+	private final String toBroadcasterUserName;
+	private final int viewers;
+
+	public MyExampleTwitchEvent(String eventId, String apiName, JsonObject rawData) {
+		super(eventId, apiName, rawData);
+
+		this.fromBroadcasterUserId = rawData.get("from_broadcaster_user_id").getAsString();
+		this.fromBroadcasterUserLogin = rawData.get("from_broadcaster_user_login").getAsString();
+		this.fromBroadcasterUserName = rawData.get("from_broadcaster_user_name").getAsString();
+		this.toBroadcasterUserId = rawData.get("to_broadcaster_user_id").getAsString();
+		this.toBroadcasterUserLogin = rawData.get("to_broadcaster_user_login").getAsString();
+		this.toBroadcasterUserName = rawData.get("to_broadcaster_user_name").getAsString();
+		this.viewers = rawData.get("viewers").getAsInt();
+	}
+
+	public String getFromBroadcasterUserId() { return fromBroadcasterUserId; }
+	public String getFromBroadcasterUserLogin() { return fromBroadcasterUserLogin; }
+	public String getFromBroadcasterUserName() { return fromBroadcasterUserName; }
+	public String getToBroadcasterUserId() { return toBroadcasterUserId; }
+	public String getToBroadcasterUserLogin() { return toBroadcasterUserLogin; }
+	public String getToBroadcasterUserName() { return toBroadcasterUserName; }
+	public int getViewers() { return viewers; }
+}
+```
+
+Now, we need to register out event, so out integration can actually subscribe to it via internal api.
+Use appropriate `EventTypes` class (`TwitchEventTypes` for our example):
+```java
+public final Class<? extends TwitchEvent> EXAMPLE_TWITCH_RAID_EVENT = TwitchEventTypes.register("channel.raid", MyExampleTwitchEvent.class);
+```
+You can store that `EXAMPLE_TWITCH_RAID_EVENT` somewhere if you want to use it for subscriptions later.
+
+Our event is ready. Now, we can use it to subscribe with an established integration like that:
+```java
+twitch.subscribe(
+	EXAMPLE_TWITCH_RAID_EVENT, // or, alternatively: TwitchEventTypes.getInstance().get("channel.raid");
+	(event) -> {
+		String raider = ((MyExampleTwitchEvent) event).getFromBroadcasterUserName();
+		int viewersCount = ((MyExampleTwitchEvent) event).getViewers();
+        	if (Minecraft.getInstacne().player != null) {
+			Minecraft.getInstance().execute(
+				() -> Minecraft.getInstance().player.displayClientMessage(
+					Component.literal("Thanks to " + raider + " for a raid with " + viewersCount + " viewer(s)!"))
+			);
+		}
+	}
+);
+```
