@@ -238,7 +238,7 @@ public class MyExampleTwitchEvent extends TwitchEvent {
 }
 ```
 
-Now, we need to register out event, so out integration can actually subscribe to it via internal api.
+Now, we need to register our event, so our integration can actually subscribe to it via internal api.
 Use appropriate `EventTypes` class (`TwitchEventTypes` for our example):
 ```java
 public final Class<? extends TwitchEvent> EXAMPLE_TWITCH_RAID_EVENT = TwitchEventTypes.register("channel.raid", MyExampleTwitchEvent.class);
