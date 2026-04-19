@@ -118,7 +118,7 @@ t.setDaemon(true);
 t.start();
 ```
 
-`ApiIntegration` and `TwitchIntegrationImpl`, as a derivative, are a thread-safe. The method `.start()` will block the thread for a few moments due to some http requests, so it is important to start and stop the instance in the thread that is not a part of Minecraft.
+`ApiIntegration` and `TwitchIntegrationImpl`, as a derivative, are thread-safe. The method `.start()` will block the thread for a few moments due to some http requests, so it is important to start and stop the instance in the thread that is not a part of Minecraft.
 
 For example, that's the way I prefer starting integration. It might be not suitable for you, so make it as you need:
 ```java
