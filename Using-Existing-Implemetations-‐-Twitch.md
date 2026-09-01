@@ -2,6 +2,8 @@ To ease the development process for most mods I decided to create a few `ApiInte
 
 > Right now there are two built-in implementation, for [twitch.tv](https://twitch.tv) and [donationalerts.com](https://www.donationalerts.com)
 
+This page explains the usage of `TwitchIntegration`.
+
 ***
 ## Initialization
 To initialize an instance of the TwitchIntegration implementation, we will need to create an `ApiConfig` instance.
