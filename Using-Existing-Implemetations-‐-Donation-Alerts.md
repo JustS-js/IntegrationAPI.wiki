@@ -166,3 +166,39 @@ donationAlerts.subscribe(
 	}
 );
 ```
+***
+# Start and Stop the Integration
+To start using your integration instance it is recommended to start it in a new thread:
+```java
+Thread t = new Thread(() -> donationAlerts.start());
+t.setDaemon(true);
+t.start();
+```
+
+And, the same way for stopping the integration:
+```java
+Thread t = new Thread(() -> donationAlerts.stop());
+t.setDaemon(true);
+t.start();
+```
+
+`ApiIntegration`, `DonationAlertsIntegrationImpl` and `DonationAlertsCentrifugoIntegrationImpl`, as derivatives, are thread-safe. The method `.start()` will block the thread for a few moments due to some http requests, so it is important to start and stop the instance in the thread that is not a part of Minecraft.
+
+For example, that's the way I prefer starting integration. It might be not suitable for you, so make it as you need:
+```java
+ClientPlayConnectionEvents.JOIN.register(
+	(handler, sender, client) -> {
+		Thread t = new Thread(() -> donationAlerts.start());
+		t.setDaemon(true);
+		t.start();
+	}
+);
+
+ClientPlayConnectionEvents.DISCONNECT.register(
+	(handler, sender, client) -> {
+		Thread t = new Thread(() -> donationAlerts.stop());
+		t.setDaemon(true);
+		t.start();
+	}
+);
+```
