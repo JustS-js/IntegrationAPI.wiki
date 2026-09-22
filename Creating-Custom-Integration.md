@@ -75,7 +75,7 @@ public class ExampleDerivativeEvent extends ExampleEvent {
     private final boolean isUserCool;
     private final double moneyEarned;
 
-    public TwitchChatMessageEvent(String eventId, String apiName, JsonObject rawData) {
+    public ExampleDerivativeEvent(String eventId, String apiName, JsonObject rawData) {
         super(eventId, apiName, rawData);
         this.username = rawData.get("username").getAsString();
         this.message = rawData.get("message").getAsString();
