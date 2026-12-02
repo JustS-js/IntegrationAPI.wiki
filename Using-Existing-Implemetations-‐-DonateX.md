@@ -1,5 +1,11 @@
 # DonateX
 
+To ease the development process for most mods I decided to create a few `ApiIntegration` implementations bundled with the lib itself.
+
+> See also the [Donation Alerts integration](Using-Existing-Implemetations-‐-Donation-Alerts).
+
+This page explains the usage of `DonateX`.
+
 `DonateXIntegrationImpl` receives new donations (`DonationCreated`) from the public DonateX SignalR hub. The implementation ships with IntegrationAPI builds that include DonateX support. It opens an outbound connection to DonateX, so it needs no public webhook URL.
 
 ## Configure and subscribe
