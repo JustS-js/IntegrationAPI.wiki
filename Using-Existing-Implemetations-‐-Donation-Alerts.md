@@ -1,6 +1,6 @@
 To ease the development process for most mods I decided to create a few `ApiIntegration` implementations bundled with the lib itself.
 
-> Right now there are two built-in implementation, for [twitch.tv](https://twitch.tv) and [donationalerts.com](https://www.donationalerts.com)
+> See also the [DonateX integration](Using-Existing-Implemetations-‐-DonateX).
 
 This page explains the usage of both DonationAlerts integration, both `SocketIO` and `Centrifugo` versions.
 
