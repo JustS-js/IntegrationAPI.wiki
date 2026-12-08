@@ -2,6 +2,6 @@ Welcome to the IntegrationAPI wiki!
 
 ## Built-in integrations
 
-- [Twitch](Using-Existing-Implemetations#twitch)
-- [DonationAlerts](Using-Existing-Implemetations#donationAlerts)
-- [DonateX](Using-Existing-Implemetations#donateX)
+- [Twitch](Using-Existing-Implementations#twitch)
+- [DonationAlerts](Using-Existing-Implementations#donationAlerts)
+- [DonateX](Using-Existing-Implementations#donateX)
