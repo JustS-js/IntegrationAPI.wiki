@@ -163,7 +163,7 @@ donationAlerts.subscribe(
 );
 ```
 ***
-# Start and Stop the Integration
+## Start and Stop the Integration
 To start using your integration instance it is recommended to start it in a new thread:
 ```java
 Thread t = new Thread(() -> donationAlerts.start());
